@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Задания</h1>
+    {% if user.role == 'teacher' %}<p><a class="btn" href="/assignments/new">+ Новое задание</a></p>{% endif %}
+
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Условие</th>
+            <th>Дедлайн</th>
+            <th>Решить</th>
+        </tr>
+        {% for a in items %}
+        <tr>
+            <td>{{ a.assign_id }}</td>
+            <td>{{ a.requirements[:80] }}</td>
+            <td>{{ a.deadline.strftime('%d.%m.%Y %H:%M') }}</td>
+            <td><a href="/assignments/{{ a.assign_id }}">Открыть</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Заданий пока нет</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

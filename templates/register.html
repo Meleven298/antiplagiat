@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Регистрация</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/api/register">
+        <label>Логин (3-30 символов): <input type="text" name="username" required minlength="3" maxlength="30"></label>
+        <label>Пароль (от 6 символов): <input type="password" name="password" required minlength="6"></label>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+{% endblock %}

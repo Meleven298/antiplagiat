@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Отчёты антиплагиата</h1>
+    <table>
+        <tr><th>Дата</th><th>Работа</th><th>Автор</th><th>Похожа на</th><th>Сходство</th><th>Проверил</th></tr>
+        {% for r in reports %}
+        <tr>
+            <td>{{ r.made_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            <td><a href="/assignments/{{ r.submission.assign_id }}">№{{ r.submission_id }}</a></td>
+            <td>{{ r.submission.submitted_by.username }}</td>
+            <td>{{ r.matched.submitted_by.username if r.matched else '-' }}</td>
+            <td class="{{ 'error' if r.percent >= 50 else 'success' }}">{{ r.percent }}%</td>
+            <td>{{ r.check_by.username if r.check_by else '-' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">Проверок пока не было</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

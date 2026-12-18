@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <style>
+            {% include "style.css" %}
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="/main">Задания</a>
+            {% if user and user.role == 'teacher' %}<a href="/antiplagiat">Отчёты</a>{% endif %}
+            <span class="spacer"></span>
+            {% if user %}
+                <span>{{ user.username }} ({{ user.role }})</span>
+                <form method="post" action="/api/logout"><button type="submit">Выйти</button></form>
+            {% else %}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            {% endif %}
+        </nav>
+
+        {% block content %} 
+        {% endblock %}
+    </body>
+</html>

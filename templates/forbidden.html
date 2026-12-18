@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <span>Not enough rights</span>
+
+    <p>
+        Youre not allowed to see that resource
+        {% if needed_role %}
+            Heres the {{needed_role}} role required
+        {% endif %}
+    </p>
+    <p><a href='/antiplagiat'>Back to antiplagiat</a></p>
+
+{% endblock %}

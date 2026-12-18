@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Задание №{{ a.assign_id }}</h1>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <div class="card">
+        <p>{{ a.requirements }}</p>
+        <p>Дедлайн: {{ a.deadline.strftime('%d.%m.%Y %H:%M') }}</p>
+    </div>
+
+    {% if user.role == 'teacher' %}
+    <div class="row">
+        <a class="btn" href="/assignments/{{ a.assign_id }}/edit">Редактировать</a>
+        <form method="post" action="/assignments/{{ a.assign_id }}/delete">
+            <button type="submit" class="danger">Удалить</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <h2>Загрузить работу (.txt)</h2>
+    <form method="post" action="/assignments/{{ a.assign_id }}/submit" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".txt" required>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <h2>{{ 'Работы студентов' if user.role == 'teacher' else 'Мои работы' }}</h2>
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Автор</th>
+            <th>Загружена</th>
+            {% if user.role == 'teacher' %}
+                <th>Антиплагиат</th>
+            {% endif %}
+        </tr>
+        {% for s in subs %}
+        <tr>
+            <td>{{ s.submit_id }}</td>
+            <td>{{ s.submitted_by.username }}</td>
+            <td>{{ s.submitted_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            {% if user.role == 'teacher' %}
+            <td>
+                <button type="button" onclick="checkSubmission({{ s.submit_id }})">Проверить</button>
+                <span id="res-{{ s.submit_id }}"></span>
+            </td>
+            {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">Работ пока нет</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <script>
+        async function checkSubmission(id) {
+            const out = document.getElementById('res-' + id);
+            out.textContent = '...';
+            const resp = await fetch('/api/submissions/' + id + '/check', {method: 'POST'});
+            if (!resp.ok) {
+                out.textContent = 'Ошибка проверки';
+                out.className = 'error';
+                return;
+            }
+            const data = await resp.json();
+            out.textContent = data.percent + '%' +
+                (data.matched_user ? ' (похоже на работу ' + data.matched_user + ')' : '');
+            out.className = data.percent >= 50 ? 'error' : 'success';
+        }
+    </script>
+{% endblock %}

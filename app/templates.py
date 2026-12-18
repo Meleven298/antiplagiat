@@ -1,0 +1,7 @@
+from pathlib import Path
+
+from starlette.templating import Jinja2Templates
+
+TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates"
+STYLE_DIR = Path(__file__).resolve().parent.parent / "static"
+templates = Jinja2Templates(directory=[TEMPLATE_DIR, STYLE_DIR])
