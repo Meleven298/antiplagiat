@@ -25,7 +25,7 @@ def not_logged_in(request: Request, exc: HTTPException):
 
 @app.exception_handler(403)
 def forbidden(request: Request, exc: HTTPException):
-    return templates.Jinja2Templates(
+    return templates.TemplateResponse(
         request = request,
         name='forbidden.html',
         context = {"needed_role": exc.detail.get('needed_role')}

@@ -9,7 +9,12 @@
             <th>№</th>
             <th>Условие</th>
             <th>Дедлайн</th>
-            <th>Решить</th>
+            
+            {% if user.role == 'student' %}
+                <th>Решить</th>
+            {% elif user.role == 'teacher' %}
+                <th>Решения</th>
+            {% endif %}
         </tr>
         {% for a in items %}
         <tr>

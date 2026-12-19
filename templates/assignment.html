@@ -19,11 +19,13 @@
     </div>
     {% endif %}
 
-    <h2>Загрузить работу (.txt)</h2>
-    <form method="post" action="/assignments/{{ a.assign_id }}/submit" enctype="multipart/form-data">
-        <input type="file" name="file" accept=".txt" required>
-        <button type="submit">Отправить</button>
-    </form>
+    {% if user.role == 'student' %}
+        <h2>Загрузить работу (.txt)</h2>
+        <form method="post" action="/assignments/{{ a.assign_id }}/submit" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".txt" required>
+            <button type="submit">Отправить</button>
+        </form>
+    {% endif %}
 
     <h2>{{ 'Работы студентов' if user.role == 'teacher' else 'Мои работы' }}</h2>
     <table>

@@ -2,6 +2,7 @@ from sqlalchemy import func, select
 from datetime import datetime, timedelta
 
 from app.database import Base, engine, SessionLocal
+from app.generator import generate
 from app.auth import hash_pass
 from app.minhash import minhash, sig_to_str
 
@@ -43,6 +44,8 @@ def init_db():
             for user, text in ((s1, TEXT_A), (s2, TEXT_B), (s3, TEXT_C)):
                 db.add(Submission(answer=text, signature=sig_to_str(minhash(text)),
                                   submitted_by_id=user.id, assign_id=a.assign_id))
+                
+            generate(db, teacher, [s1, s2, s3])
             db.commit()
 
 

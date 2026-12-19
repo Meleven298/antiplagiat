@@ -1,4 +1,4 @@
-from app.minhash_core import (shingles, minhash, similarity, lsh_candidates,
+from app.minhash import (shingles, minhash, similarity, lsh_candidates,
                          sig_to_str, sig_from_str, NUM_PERM)
 
 A = "Быстрая коричневая лиса прыгает через ленивую собаку и убегает в лес до самого вечера"
