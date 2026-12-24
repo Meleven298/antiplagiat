@@ -23,6 +23,10 @@ def login(request: Request, error: str | None = None):
         context={'error': error}
     )
 
+@router.get('/register', response_class=HTMLResponse)
+def register(request: Request, error: str | None = None):
+    return templates.TemplateResponse(request=request, name='register.html', context={'error': error})
+
 @router.post('/api/register')
 def back_register(
     db: Session = Depends(get_db),
